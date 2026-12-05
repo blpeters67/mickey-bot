@@ -321,6 +321,8 @@ NOT_BY_VOICE: dict[str, str] = {
        for c in ("Transcribe", "Extract text", "Convert format", "Re-encode codec")},
     # tts
     "tts": "you're already talking — this is for people without a microphone",
+    # voice memos
+    "record": "records you until you press its Stop button — started and stopped by tap",
     # voice control's own settings
     **{f"voice {s}": _ADMIN for s in ("ai", "channel", "cue", "debug", "default", "diag",
                                       "disable", "enable", "model", "wake", "wake add",

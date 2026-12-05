@@ -208,6 +208,23 @@ class TTSCog(commands.Cog, name="TTS"):
         self._ensure_worker(guild.id, gs)
         return True
 
+    def play_pcm(self, guild: discord.Guild, pcm: bytes,
+                 channel: discord.abc.Messageable | None = None) -> bool:
+        """Play ready-made audio (48 kHz stereo s16le) through the speech
+        queue — `-record` playback uses this, so a recording ducks the music
+        exactly like a TTS line, waits its turn behind one, and `ttsstop`
+        cuts it off. False if the bot isn't in voice or the queue is full."""
+        if not pcm or not self._bot_in_voice(guild):
+            return False
+        gs = self._guilds.setdefault(guild.id, _GuildSpeech())
+        if len(gs.pending) >= _MAX_PENDING:
+            return False
+        fut = asyncio.get_running_loop().create_future()
+        fut.set_result(pcm)
+        gs.pending.append(_Line(0, fut, None, channel))
+        self._ensure_worker(guild.id, gs)
+        return True
+
     def cue(self, guild: discord.Guild, path: str, *, volume: float = 1.0,
             timing: CueTiming | None = None) -> bool:
         """Play a sound-effect file right now — the wake-word "I'm listening"

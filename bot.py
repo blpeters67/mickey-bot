@@ -35,6 +35,7 @@ COG_MODULES = [
     "cogs.starboard",
     "cogs.voicedj",
     "cogs.tts",
+    "cogs.voicememo",
     "cogs.lastfm",
     "cogs.lyrics",
     "cogs.karaoke",
