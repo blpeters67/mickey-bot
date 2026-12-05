@@ -639,6 +639,10 @@ class AdminCog(commands.Cog, name="Admin"):
         for vc in list(self.bot.voice_clients):
             guild = vc.guild
             playing = vc.is_playing() or vc.is_paused()
+            # Someone mid-`record` keeps the bot busy: leaving would cut the take off.
+            memo = self.bot.get_cog("Record")
+            if not playing and memo is not None and memo.recording_in(guild.id):
+                playing = True
             if playing:
                 self._last_active[guild.id] = now
                 continue
